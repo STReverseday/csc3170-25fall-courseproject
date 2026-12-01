@@ -7,7 +7,9 @@ As CUHK(SZ) accelerates its internationalization and increases its openness, the
 The project is implemented using modern, separated architecture:
 
 **The Backend** is implemented in `app.py` (the Python Flask server), which manages all business logic and API endpoints.
+
 **The Data Layer** is defined by `sql/schema.sql`, which contains the MySQL table structures.
+
 **The Frontend** is composed of two parts: the templates directory, which holds all server-rendered HTML pages (`index.html`, `register.html`, `user_dashboard.html`, `admin_dashboard.html`), and the static directory. This static folder contains the shared stylesheet `style.css` and the client-side `main.js` file, which handles all user interactions and asynchronous API.
 
 The system is designed to serve two distinct roles: the **User (Visitor)**, who makes reservations, and the **Administrator**, who approves requests and manages the system.
