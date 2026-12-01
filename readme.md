@@ -1,32 +1,16 @@
 ## Visitor Management System
 
-### Overall Structure
+### Overall Project Discription
 
-The project folder contains 3 parts: `VMS_report.pdf`, `VMS_demo.mp4` and a subfolder `project_visitor_management_system_webfront`
+As CUHK(SZ) accelerates its internationalization and increases its openness, the number of campus visitors has grown significantly. To handle this growth, the CUHK(SZ) Visitor Management System (VMS) was developed. This system digitizes the entire visitor reservation, approval, and registration process through a secure online platform.
 
-The structure of `project_visitor_management_system_webfront` is 
+The project is implemented using modern, separated architecture:
 
-```txt
-project_visitor_management_system_webfront
-.
-├── sql/
-│   └── schema.sql
-├── static/
-│   ├── css/
-│   │   └── style.css
-│   └── js/
-│       └── main.js
-├── templates/
-│   ├── admin_dashboard.html
-│   ├── index.html
-│   ├── register.html
-│   └── user_dashboard.html
-├── venv/
-├── app.py
-├── generate_sample_hashpw.py
-├── readme.md
-└── requirements.txt
-```
+**The Backend** is implemented in `app.py` (the Python Flask server), which manages all business logic and API endpoints.
+**The Data Layer** is defined by `sql/schema.sql`, which contains the MySQL table structures.
+**The Frontend** is composed of two parts: the templates directory, which holds all server-rendered HTML pages (`index.html`, `register.html`, `user_dashboard.html`, `admin_dashboard.html`), and the static directory. This static folder contains the shared stylesheet `style.css` and the client-side `main.js` file, which handles all user interactions and asynchronous API.
+
+The system is designed to serve two distinct roles: the **User (Visitor)**, who makes reservations, and the **Administrator**, who approves requests and manages the system.
 
 ### Getting Started
 
