@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Visitor Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1 id="welcome-message">Visitor Management System - Dashboard</h1>
+        <button onclick="logout()" style="float: right;">Logout</button>
+        
+        
+
+        <div class="tab-buttons" style="margin-top: 20px;">
+            <button class="active" onclick="showTab('view')">View / Manage Reservations</button>
+            <button onclick="showTab('submit')">Submit New Reservation</button>
+        </div>
+        
+        <div id="notification-area" style="
+            background-color: #fff3cd; 
+            color: #856404; 
+            border: 1px solid #ffeeba; 
+            padding: 10px; 
+            margin-bottom: 20px; 
+            border-radius: 5px; 
+            display: none; /* 默认隐藏 */
+        ">
+            <strong>New Notification:</strong> <span id="notification-text"></span>
+        </div>
+
+        <div id="view" class="tab-content active">
+            <h2>My Reservation Records</h2>
+            <button onclick="loadReservations()">Refresh List</button>
+            <p id="view-message" style="margin-top: 10px;"></p>
+            
+            <table id="reservations-table">
+                <thead>
+                    <tr><th>ID</th><th>Date</th><th>Time</th><th>Location</th><th>Purpose</th><th>Status</th><th>Actions</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td colspan="7">Loading...</td></tr>
+                </tbody>
+            </table>
+            
+            <div id="modify-modal" style="border: 1px solid #007bff; padding: 20px; margin-top: 20px; background: #eef; display: none;">
+                <h3>Modify Reservation ID: <span id="modifying-res-id"></span></h3>
+                <label for="mod_date">New Date:</label><input type="date" id="mod_date" required>
+                <label for="mod_time">New Time (HH:MM):</label><input type="time" id="mod_time" required>
+                <label for="mod_location">New Location:</label><select id="mod_location" required></select>
+                <label for="mod_purpose">New Purpose:</label><textarea id="mod_purpose" rows="2" required></textarea>
+                <button onclick="confirmModifyReservation()" style="margin-top: 10px;">Confirm Modification</button>
+                <button onclick="document.getElementById('modify-modal').style.display='none'">Cancel</button>
+                <p id="modify-message" style="margin-top: 10px;"></p>
+            </div>
+        </div>
+        
+        <div id="submit" class="tab-content">
+            <h2>Submit New Reservation</h2>
+            <label for="submit_date">Scheduled Date:</label><input type="date" id="submit_date" required>
+            <label for="submit_time">Scheduled Time (HH:MM):</label><input type="time" id="submit_time" value="09:00" required>
+            <label for="submit_location">Visiting Location:</label><select id="submit_location" required></select>
+            <label for="submit_purpose">Purpose of Visit:</label><textarea id="submit_purpose" rows="3" required></textarea>
+            
+            <button onclick="submitNewReservation()">Submit Reservation</button>
+            <p id="submit-message" style="margin-top: 10px;"></p>
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (checkAuth('user')) {
+                document.getElementById('welcome-message').textContent = `Welcome, ${sessionStorage.getItem('user_name')} (ID: ${sessionStorage.getItem('user_id')})`;
+                loadReservations();
+                populateLocationDropdown('submit_location');
+                populateLocationDropdown('mod_location');
+                startNotificationPolling();
+            }
+        });
+    </script>
+</body>
+</html>

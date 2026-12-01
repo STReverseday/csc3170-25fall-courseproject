@@ -1,0 +1,130 @@
+/* style.css */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: oklab(93.403% 0 -0.00011);
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 40px 20px;
+    margin: 0;
+}
+
+.container {
+    background: white;
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 960px; /* 适应仪表板 */
+    box-sizing: border-box;
+}
+
+h1 { color: #7c0699; border-bottom: 2px solid #eee; padding-bottom: 10px; margin-bottom: 20px; }
+h2 { color: #7c0699; margin-top: 25px; margin-bottom: 15px; }
+
+label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+input[type="text"], 
+input[type="password"], 
+input[type="date"],
+input[type="time"],
+select,
+textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 16px;
+}
+
+button {
+    background-color: #7c0699;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 10px;
+    font-size: 16px;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #7c0699;
+}
+
+/* 特定的仪表板样式 */
+.tab-buttons button {
+    padding: 10px 15px;
+    margin-right: 10px;
+    cursor: pointer;
+    border: 1px solid #ccc;
+    background-color: #e0b6ee;
+    color: #7c0699;
+    border-radius: 4px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+/* 🎯 关键：定义活动（active）按钮的样式 */
+.tab-buttons button.active {
+    background-color: #7c0699; /* 主题蓝色 */
+    color: white;
+    border-color: #7c0699;
+    font-weight: bold;
+}
+.tab-content { padding: 20px 0; border-top: 1px solid #ccc; margin-top: 10px; }
+.tab-content:not(.active) { display: none; }
+
+table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 14px; }
+th, td { border: 1px solid #eee; padding: 12px; text-align: left; }
+th { background-color: #f8f8f8; font-weight: 700; }
+
+.reservation-actions button { margin-right: 5px; padding: 6px 10px; font-size: 12px; }
+.message-success { color: green; font-weight: bold; }
+.message-error { color: red; font-weight: bold; }
+
+/* 登录/注册页面专用 */
+#login-form, #registration-form {
+    max-width: 350px;
+    margin: 0 auto;
+}
+
+.mode-toggle {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+.mode-toggle button {
+    flex-grow: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    background-color: #e0b6ee;
+    cursor: pointer;
+    font-size: 1em;
+}
+
+.mode-toggle button.active {
+    background-color: #7c0699;
+    color: white;
+    border-color: #7c0699;
+}
+
+.mode-toggle button:first-child {
+    border-top-left-radius: 5px;
+    border-bottom-left-radius: 5px;
+}
+
+.mode-toggle button:last-child {
+    border-top-right-radius: 5px;
+    border-bottom-right-radius: 5px;
+}

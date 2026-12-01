@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Visitor Management System - Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"> 
+</head>
+<body>
+    <div class="container">
+        <h1>Visitor Management System Web Portal</h1>
+        
+        <div class="login-container">
+            <h2>Visitor Management System Login</h2>
+
+            <div class="mode-toggle">
+                <button id="visitor-mode" class="active" onclick="setLoginMode('user')">Visitor Login</button>
+                <button id="admin-mode" onclick="setLoginMode('admin')">Admin Login</button>
+            </div>
+
+            <div class="login-form">
+                <div class="input-group">
+                    <label for="account"><span id="account-label">Phone Number</span>:</label> 
+                    <input type="text" id="account" required placeholder="Enter your phone number">
+                </div>
+                <div class="input-group">
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" required>
+                </div>
+                
+                <button onclick="handleDynamicLogin()">Login</button>
+                
+                <p class="message" id="message" style="margin-top: 15px; text-align: center;"></p>
+            </div>
+
+            <p class="register-link" style="margin-top: 25px; text-align: center;">
+                Don't have an account? <a href="/web/register">Register here</a>
+            </p>
+        </div>
+        </div>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script>
+        // 确保页面加载后，调用 setLoginMode 初始化为访客模式
+        document.addEventListener('DOMContentLoaded', () => setLoginMode('user'));
+    </script>
+</body>
+</html>

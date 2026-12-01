@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Visitor Registration</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Visitor Registration</h1>
+        <div id="registration-form">
+            <label for="name">Name:</label>
+            <input type="text" id="name" required>
+            
+            <label for="phone">Phone Number:</label>
+            <input type="text" id="phone" required>
+            
+            <label for="password">Password:</label>
+            <input type="password" id="password" required>
+            
+            <label for="affiliation">Affiliation / Organization:</label>
+            <input type="text" id="affiliation" required>
+            
+            <button onclick="handleRegistration()">Submit Registration</button>
+            
+            <p id="message" style="margin-top: 20px; text-align: center;"></p>
+        </div>
+        <p style="margin-top: 20px; text-align: center;"><a href="/web/">Return to Login</a></p>
+    </div>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
